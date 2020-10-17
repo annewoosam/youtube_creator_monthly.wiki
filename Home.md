@@ -24,7 +24,9 @@ $ psql
 CREATE TABLE youtube_creator_monthly (
 creator_monthly_id SERIAL PRIMARY KEY,
 channel_name VARCHAR(300) NOT NULL,
-email_date DATE NOT NULL,creator_since DATE NOT NULL,number_subscribers INT NOT NULL, month_end_at DATE NOT NULL,
+email_date DATE NOT NULL,creator_since DATE NOT NULL,
+number_subscribers INT NOT NULL,
+month_end_at DATE NOT NULL,
 subscribers INT NOT NULL,
 views INT NOT NULL,
 minutes_watched INT NOT NULL,
