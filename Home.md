@@ -58,7 +58,7 @@ shares INT NOT NULL
 
 ##### To do that we will use the format INSERT INTO YourTableNameHere (YourListofColumnValuesYouWillUpdateSeparatedByCommasHere) VALUES (YourListofValuesHere);
 
-##### Note that Dates should be entered in the format 'YYYY-MM-DD' which is 4 digit year, 2 digit month and 2 digit day separated by - and enclosed in single quotes. All values are enclosed in single quotes.
+##### Note that Dates should be entered in the format 'YYYY-MM-DD' which is 4 digit year, 2 digit month and 2 digit day separated by - and enclosed in single quotes. All values are enclosed in single quotes. I am using data from WinningCheckers because my dad is creating the content for this site and I have access to the reporting and analytical tools, as a result.
 
 ```sh
 # INSERT INTO youtube_creator_monthly (channel_name, email_date, creator_since, number_subscribers, month_end_at, subscribers, views, minutes_watched, likes, comments, posts, shares) VALUES ('WinningCheckers','2020-10-08','2020-04-01','85','2020-09-30','40','1234','4250','60','23','21','21') 
@@ -91,7 +91,6 @@ shares INT NOT NULL
                   6 | WinningCheckers | 2020-05-09 | 2020-04-01    |                 11 | 2020-04-30   |          11 |   721 |            1448 |    19 |        6 |     6 |     21
 (6 rows)
 ```
-
 
 
 
