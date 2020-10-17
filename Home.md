@@ -10,10 +10,10 @@ Welcome to the youtube_creator_monthly wiki!
 
 ##### Keep in mind, that this is only one of a number of datasets that YouTube provides that might be used to improve a channel's understanding of its fan-base. Given the smaller amount of datapoints at a high-level it is easier to use for demonstration at the beginning.
 
-##### First, from your Vagrant prompt (indicated by $ hereafter) type psql to launch PostgreSQL.
+##### First, from your Vagrant prompt (indicated by $ hereafter and (env) $for the virtual environment) type psql to launch PostgreSQL.
 
 ```sh
-$ psql
+(env) $ psql
 ```
 
 ##### You will now see the prompt vagrant=# (indicated by # hereafter)
@@ -326,8 +326,7 @@ if __name__ == '__main__':
 ##### pip install any required items noted in the from lines of the two files
 
 ```sh
-pip install flask
-pip install flask_sqlalchemy
-python -i model.py
+(env) $ pip install flask
+(env) $ pip install flask_sqlalchemy
+(env) $ python -i model.py
 ```
-
