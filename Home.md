@@ -209,6 +209,7 @@ a creator_monthly_id as the primary id which auto increments, a channel name, e-
 To create the file open a text-editor or Visual Studio Code with extensions such as a linter to catch errors
 and type:
 
+#####model.py
 ```sh
 from flask_sqlalchemy import flask_sqlalchemy
 
@@ -279,7 +280,37 @@ if __name == '__main__':
 
 ##### Since server.py will need to be called it will need to have the basic elements set-up at this point.
 
+##### server.py
+```sh
 
 
+"""Server for youtube_monthly_creator app."""
 
+from flask import Flask
 
+from flask_sqlalchemy import SQLAlchemy
+
+db = SQLAlchemy()
+
+# created import allowing connection to database
+
+from model import connect_to_db, Creator, db
+
+app = Flask(__name__)
+
+if __name__ == '__main__':
+
+# added connection to database
+
+    connect_to_db(app)
+
+# during development
+
+    app.run(host='0.0.0.0', debug=True)
+
+# in production
+
+    #app.run()
+````
+
+##### The server.py file imports flask to provide server functionality, and connects model.py and the database.
