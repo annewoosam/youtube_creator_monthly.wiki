@@ -2,9 +2,9 @@ Welcome to the youtube_creator_monthly wiki!
 
 ##### In this wiki I am going to document the process of creating a visualization tool for YouTube's Creator Monthly, a report that YouTube e-mails to creators with channels that have activity.
 
-##### YouTube Creator Monthly offers insights into the channel's performance. Most serious channel creators want their channel to grow in numbers and the statistics in the e-mail help measure that performance. Because the information comes out on a monthly basis (although the e-mail date is not consistent) it can help show how a channel is doing.
+##### YouTube Creator Monthly offers insights into the channel's performance. Most serious channel creators who are focussed on creating publicly available content consistently over time want their channel to grow in numbers and the statistics in the e-mail help measure that performance. The email contains the total number of subscribers, and the net growth or decline in subscribers, views, minutes watched, likes, comments, posts and shares. Because the information comes out on a monthly basis (although the e-mail date is not consistent) it can help show how a channel is doing.
 
-##### One limitation is that the report is very large, and only reports on one month at a time. To visualize tools, a PostgreSQL database paired later to a Python/Flask/SQLAlchemy/HTML/CSS/Charts.js interface can help visualize progress better so that goals can be set and trends evaluated to identify good or bad interactions that can be corrected.
+##### One limitation is that the report is very large, and only reports on one month at a time. To start solving this problem, a PostgreSQL database paired later to a Python/Flask/SQLAlchemy/HTML/CSS/Charts.js interface can help visualize progress better so that goals can be set and trends evaluated to identify good or bad interactions that can be corrected.
 
 ##### I am going to start with setting up the PostgreSQL database in a MacOS running High Sierra or above running Vagrant as the Virtual Machine, assuming that you already know how to launch Vagrant and have PostgreSQL installed.
 
@@ -109,16 +109,6 @@ vagrant=# select month_end_at, number_subscribers from youtube_creator_monthly;
  2020-04-30   |                 11
 (6 rows)
 
-vagrant=# select month_end_at, shares from youtube_creator_monthly;
- month_end_at | shares 
---------------+--------
- 2020-09-30   |     21
- 2020-08-31   |     12
- 2020-07-31   |      3
- 2020-06-30   |     15
- 2020-05-31   |      8
- 2020-04-30   |     21
-(6 rows)
 
 vagrant=# select month_end_at, subscribers from youtube_creator_monthly;
  month_end_at | subscribers 
@@ -200,7 +190,6 @@ vagrant=# select month_end_at, shares from youtube_creator_monthly;
 
 ##### Here's a summary of the select statements:
 ###### select month_end_at, number_subscribers from youtube_creator_monthly;
-###### select month_end_at, shares from youtube_creator_monthly;
 ###### select month_end_at, subscribers from youtube_creator_monthly;
 ###### select month_end_at, views from youtube_creator_monthly;
 ###### select month_end_at, minutes_watched from youtube_creator_monthly;
@@ -209,7 +198,9 @@ vagrant=# select month_end_at, shares from youtube_creator_monthly;
 ###### select month_end_at, posts from youtube_creator_monthly;
 ###### select month_end_at, shares from youtube_creator_monthly;
 
-#### I can now begin building SQLAlchemy queries that take the two column's data points and convert them to two separate lists so that Python can route the data through a server.py file using Flask and SQLAlchemy to a HTML-based front-end that uses Charts.js. By substituting the lists instead of hard-coded numbers in the areas containing the data for the x and y coordinates the charts will update as new data is added in psql or later through an HTML input form that routes the data back to psql then re-renders it on refresh of the page.
+#### I can now begin building SQLAlchemy queries that take the two column's data points and convert them to two separate lists so that Python can route the data through a server.py file using Flask and SQLAlchemy to a HTML-based front-end that uses Charts.js. By substituting the lists instead of hard-coded numbers in the areas containing the data for the x and y coordinates the charts will update as new data is added in psql or later through an HTML input form that routes the data back to psql then re-renders it on refresh of the page. At a later date, I might set-up a service on the email account such as CloudIQ to extract the email data relatively automatically so that data entry is even easier, as well as a macro to write the SQL INSERT statement. Alternately, once happy with my prototype, I might check whether YouTube has an API that can retrieve this data automatically.
+
+
 
 
 
