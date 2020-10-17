@@ -203,8 +203,79 @@ vagrant=# select month_end_at, shares from youtube_creator_monthly;
 #### I can now begin building SQLAlchemy queries that take the two column's data points and convert them to two separate lists so that Python can route the data through a server.py file using Flask and SQLAlchemy to a HTML-based front-end that uses Charts.js. By substituting the lists instead of hard-coded numbers in the areas containing the data for the x and y coordinates the charts will update as new data is added in psql or later through an HTML input form that routes the data back to psql then re-renders it on refresh of the page. At a later date, I might set-up a service on the email account such as CloudIQ to extract the email data relatively automatically so that data entry is even easier, as well as a macro to write the SQL INSERT statement. Alternately, once happy with my prototype, I might check whether YouTube has an API that can retrieve this data automatically.
 
 
+####To prepare for using SQLAlchemy queries I am going to create a model.py file. This Python file will create an object connected to the PostegreSQL database that can have the attributes we defined above: 
+a creator_monthly_id as the primary id which auto increments, a channel name, e-mail date, number of subscribers, a month end, and growth or loss numbers for subscribers, views, minutes watched, likes, comments, posts and shares.
 
+To create the file open a text-editor or Visual Studio Code with extensions such as a linter to catch errors
+and type:
 
+```sh
+from flask_sqlalchemy import flask_sqlalchemy
+
+import datetime
+
+class Creator(db.model):
+    """A class for creator monthly."""
+    
+    __tablename__ = 'creators'
+
+    creator_monthly_id = db.Column(db.Integer, autoincrement=True)
+
+    channel_name = db.Column(db.String)
+
+    email_date = db.Column(db.Date)
+
+    number_subscribers = db.Column(db.Integer)
+
+    month_end_at = db.Column(db.Date)
+
+    subscribers = db.Column(db.Integer)
+
+    views = db.Column(db.Integer)
+
+    minutes_watched = db.Column(db.Integer)
+
+    likes = db.Column(db.Integer)
+
+    comments = db.Column(db.Integer)
+ 
+    posts = db.Column(db.Integer)
+ 
+    shares = db.Column(db.Integer)
+
+    def__repr__(self):
+        return f'<Creator creators_id={self.creator_id} channel_name={self.channel_name}>'
+
+def connect_to_db(flask_app, db_uri=postgresql:///youtube_creator_monthly', echo=True):
+
+    flask_app.config['SQLALCHEMY_DATABASE_URI'] =db_uri
+
+    flask_app.config['SQLALCHEMY_ECHO'] = echo
+
+    flask_app.config['SQLALCHEMY_TRACK_MODIFICATIONS'] = False
+
+    db.app=flask_appdb.init_app(flask_app)
+
+    db.init_app(flask_app_
+    
+    print('Connected to the db!')
+
+if __name == '__main__':
+
+    from server import app
+
+    connect_to_db(app)
+```
+
+##### The first item tells the system to import flask-sqlalchemy and specifically calls SQLAlchemy to minimize the strain on resources.
+
+##### The second requests the date time library from Python's built-in functions to format the date
+
+##### The Class defines the object and its attributes. Each attribute is a column (db.Column) and has a certain type (db.Integer or db.Date or db.String). The primary key has autoincrement=True. Casing is important. Dunder repr (__repr__) defines what to return when the class is called.
+
+##### The function connect_to_db opens a connection to PostgreSQL.
+
+##### Dunder main (__main__) tells model.py to launch server.py's app if run directly.
 
 
 
