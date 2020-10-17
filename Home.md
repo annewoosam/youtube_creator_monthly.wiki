@@ -49,6 +49,8 @@ shares INT NOT NULL
 ```sh
 # select * from youtube_creator_monthly;
 ```
+##### Some of the data may be cut off if your screen is average-size. Just click inside the table, hold your mouse down and drag left or right to see all of the data.
+
 ```sh
  creator_monthly_id | channel_name | email_date | creator_since | number_subscribers | month_end_at | subscribers | views | minutes_watched | likes | comments | posts | shares 
 --------------------+--------------+------------+---------------+--------------------+--------------+-------------+-------+-----------------+-------+----------+-------+--------
@@ -91,7 +93,6 @@ shares INT NOT NULL
                   6 | WinningCheckers | 2020-05-09 | 2020-04-01    |                 11 | 2020-04-30   |          11 |   721 |            1448 |    19 |        6 |     6 |     21
 (6 rows)
 ```
-
 
 
 
