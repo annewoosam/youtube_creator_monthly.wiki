@@ -203,13 +203,13 @@ vagrant=# select month_end_at, shares from youtube_creator_monthly;
 #### I can now begin building SQLAlchemy queries that take the two column's data points and convert them to two separate lists so that Python can route the data through a server.py file using Flask and SQLAlchemy to a HTML-based front-end that uses Charts.js. By substituting the lists instead of hard-coded numbers in the areas containing the data for the x and y coordinates the charts will update as new data is added in psql or later through an HTML input form that routes the data back to psql then re-renders it on refresh of the page. At a later date, I might set-up a service on the email account such as CloudIQ to extract the email data relatively automatically so that data entry is even easier, as well as a macro to write the SQL INSERT statement. Alternately, once happy with my prototype, I might check whether YouTube has an API that can retrieve this data automatically.
 
 
-####To prepare for using SQLAlchemy queries I am going to create a model.py file. This Python file will create an object connected to the PostegreSQL database that can have the attributes we defined above: 
+#### To prepare for using SQLAlchemy queries I am going to create a model.py file. This Python file will create an object connected to the PostegreSQL database that can have the attributes we defined above: 
 a creator_monthly_id as the primary id which auto increments, a channel name, e-mail date, number of subscribers, a month end, and growth or loss numbers for subscribers, views, minutes watched, likes, comments, posts and shares.
 
 To create the file open a text-editor or Visual Studio Code with extensions such as a linter to catch errors
 and type:
 
-#####model.py
+##### model.py
 ```sh
 from flask_sqlalchemy import flask_sqlalchemy
 
