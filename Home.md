@@ -323,10 +323,40 @@ if __name__ == '__main__':
 # \q
 ```
 
-##### pip install any required items noted in the from lines of the two files
+##### Pip install any required items noted in the from lines of the two files plus pyscopg2, then exit the virtual environment and cd back to the folder to create the youtube_creator_monthly database then relaunch the virtual environment and launch ipython interactive for model.py to create the table. 
 
 ```sh
 (env) $ pip install flask
 (env) $ pip install flask_sqlalchemy
-(env) $ python -i model.py
+(env) $ pip install psycopg2
+(env) $ CTRL-D
+$ cd vagrant
+$ vagrant up
+$ vagrant ssh
+$ cd src/youtube-creator-monthly
+$ createdb youtube_creator_monthly
+$ virtualenv env
+$ source env/bin/activate
+(env) $ ipython -i model.py
+In [1]:db.create_all()   
 ```
+##### Create your test data by defining a class name and specifying the table to use and the attributes of each column similar to how you did in psql.
+
+```sh
+test_month = Creator(channel_name='WinningCheckers', email_date='2020-01-31',number_subscribers = '1', month_end_at='2019-12-31', subscribers='0', views='1', minutes_watched='2', likes='3', comments='4', posts='5', shares='6')
+```
+##### Add and commit the data
+```sh
+db.session.add(test_user)
+db.session.commit()
+```
+##### Test the data
+```sh
+creator = Creator.query.first()
+```
+```sh
+creator
+```
+##### To regenerate database quit from ipython using quit() then dropdb, createdb and load ipython -i yourfilename/
+then db.create_all()
+
