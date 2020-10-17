@@ -1,6 +1,6 @@
 Welcome to the youtube_creator_monthly wiki!
 
-#### In this wiki I am going to document the process of creating a visualization tool for YouTube's Creator Monthly, a report that YouTube e-mails to creators with channels that have activity.
+##### In this wiki I am going to document the process of creating a visualization tool for YouTube's Creator Monthly, a report that YouTube e-mails to creators with channels that have activity.
 
 #### YouTube Creator Monthly offers insights into the channel's performance. Most serious channel creators want their channel to grow in numbers and the statistics in the e-mail help measure that performance. Because the information comes out on a monthly basis (although the e-mail date is not consistent) it can help show how a channel is doing.
 
