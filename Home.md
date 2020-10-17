@@ -211,16 +211,18 @@ and type:
 
 ##### model.py
 ```sh
-from flask_sqlalchemy import flask_sqlalchemy
+from flask_sqlalchemy import SQLAlchemy
 
 import datetime
 
-class Creator(db.model):
+db = SQLAlchemy()
+
+class Creator(db.Model):
     """A class for creator monthly."""
     
     __tablename__ = 'creators'
 
-    creator_monthly_id = db.Column(db.Integer, autoincrement=True)
+    creator_monthly_id = db.Column(db.Integer, autoincrement=True, primary_key=True)
 
     channel_name = db.Column(db.String)
 
@@ -244,10 +246,10 @@ class Creator(db.model):
  
     shares = db.Column(db.Integer)
 
-    def__repr__(self):
+    def __repr__(self):
         return f'<Creator creators_id={self.creator_id} channel_name={self.channel_name}>'
 
-def connect_to_db(flask_app, db_uri=postgresql:///youtube_creator_monthly', echo=True):
+def connect_to_db(flask_app, db_uri='postgresql:///youtube_creator_monthly', echo=True):
 
     flask_app.config['SQLALCHEMY_DATABASE_URI'] =db_uri
 
@@ -255,13 +257,13 @@ def connect_to_db(flask_app, db_uri=postgresql:///youtube_creator_monthly', echo
 
     flask_app.config['SQLALCHEMY_TRACK_MODIFICATIONS'] = False
 
-    db.app=flask_appdb.init_app(flask_app)
-
-    db.init_app(flask_app_
+    db.app = flask_app
     
+    db.init_app(flask_app)
+
     print('Connected to the db!')
 
-if __name == '__main__':
+if __name__ == '__main__':
 
     from server import app
 
