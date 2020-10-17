@@ -277,7 +277,7 @@ if __name == '__main__':
 
 ##### Dunder main (__main__) tells model.py to launch server.py's app if run directly.
 
-
+##### Since server.py will need to be called it will need to have the basic elements set-up at this point.
 
 
 
