@@ -92,10 +92,11 @@ shares INT NOT NULL
                   5 | WinningCheckers | 2020-06-16 | 2020-04-01    |                 23 | 2020-05-31   |           5 |   369 |             997 |    71 |       10 |    13 |      8
                   6 | WinningCheckers | 2020-05-09 | 2020-04-01    |                 11 | 2020-04-30   |          11 |   721 |            1448 |    19 |        6 |     6 |     21
 (6 rows)
-
+```
 ##### The data YouTube provides is neat. That said, it is a lot to take in and it is hard to visualize month-over-month to see trends. To start preparing for showing the data in charts.js in a browser I am going to create mini-queries showing performance of just one measure over time. Since the channel is the same, I will only take two data points, one for the x-coordinate on the graph and one for the y-coordinate. Doing this will allow me to check that the data was entered correctly before I go any further.
 
 ##### Here are the select statements and their output:
+
 ```sh
 vagrant=# select month_end_at, number_subscribers from youtube_creator_monthly;
  month_end_at | number_subscribers 
