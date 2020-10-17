@@ -92,7 +92,129 @@ shares INT NOT NULL
                   5 | WinningCheckers | 2020-06-16 | 2020-04-01    |                 23 | 2020-05-31   |           5 |   369 |             997 |    71 |       10 |    13 |      8
                   6 | WinningCheckers | 2020-05-09 | 2020-04-01    |                 11 | 2020-04-30   |          11 |   721 |            1448 |    19 |        6 |     6 |     21
 (6 rows)
+
+##### The data YouTube provides is neat. That said, it is a lot to take in and it is hard to visualize month-over-month to see trends. To start preparing for showing the data in charts.js in a browser I am going to create mini-queries showing performance of just one measure over time. Since the channel is the same, I will only take two data points, one for the x-coordinate on the graph and one for the y-coordinate. Doing this will allow me to check that the data was entered correctly before I go any further.
+
+##### Here are the select statements and their output:
+```sh
+vagrant=# select month_end_at, number_subscribers from youtube_creator_monthly;
+ month_end_at | number_subscribers 
+--------------+--------------------
+ 2020-09-30   |                 85
+ 2020-08-31   |                 52
+ 2020-07-31   |                 39
+ 2020-06-30   |                 29
+ 2020-05-31   |                 23
+ 2020-04-30   |                 11
+(6 rows)
+
+vagrant=# select month_end_at, shares from youtube_creator_monthly;
+ month_end_at | shares 
+--------------+--------
+ 2020-09-30   |     21
+ 2020-08-31   |     12
+ 2020-07-31   |      3
+ 2020-06-30   |     15
+ 2020-05-31   |      8
+ 2020-04-30   |     21
+(6 rows)
+
+vagrant=# select month_end_at, subscribers from youtube_creator_monthly;
+ month_end_at | subscribers 
+--------------+-------------
+ 2020-09-30   |          40
+ 2020-08-31   |          16
+ 2020-07-31   |           8
+ 2020-06-30   |           7
+ 2020-05-31   |           5
+ 2020-04-30   |          11
+(6 rows)
+
+vagrant=# select month_end_at, views from youtube_creator_monthly;
+ month_end_at | views 
+--------------+-------
+ 2020-09-30   |  1234
+ 2020-08-31   |   943
+ 2020-07-31   |   537
+ 2020-06-30   |   459
+ 2020-05-31   |   369
+ 2020-04-30   |   721
+(6 rows)
+
+vagrant=# select month_end_at, minutes_watched from youtube_creator_monthly;
+ month_end_at | minutes_watched 
+--------------+-----------------
+ 2020-09-30   |            4250
+ 2020-08-31   |            3103
+ 2020-07-31   |            1846
+ 2020-06-30   |            1185
+ 2020-05-31   |             997
+ 2020-04-30   |            1448
+(6 rows)
+
+vagrant=# select month_end_at, likes from youtube_creator_monthly;
+ month_end_at | likes 
+--------------+-------
+ 2020-09-30   |    60
+ 2020-08-31   |    20
+ 2020-07-31   |     4
+ 2020-06-30   |    43
+ 2020-05-31   |    71
+ 2020-04-30   |    19
+(6 rows)
+
+vagrant=# select month_end_at, comments from youtube_creator_monthly;
+ month_end_at | comments 
+--------------+----------
+ 2020-09-30   |       23
+ 2020-08-31   |        4
+ 2020-07-31   |        1
+ 2020-06-30   |        2
+ 2020-05-31   |       10
+ 2020-04-30   |        6
+(6 rows)
+
+vagrant=# select month_end_at, posts from youtube_creator_monthly;
+ month_end_at | posts 
+--------------+-------
+ 2020-09-30   |    21
+ 2020-08-31   |     5
+ 2020-07-31   |     1
+ 2020-06-30   |     2
+ 2020-05-31   |    13
+ 2020-04-30   |     6
+(6 rows)
+
+vagrant=# select month_end_at, shares from youtube_creator_monthly;
+ month_end_at | shares 
+--------------+--------
+ 2020-09-30   |     21
+ 2020-08-31   |     12
+ 2020-07-31   |      3
+ 2020-06-30   |     15
+ 2020-05-31   |      8
+ 2020-04-30   |     21
+(6 rows)
 ```
+
+#####Here's a summary of the select statements:
+######select month_end_at, number_subscribers from youtube_creator_monthly;
+######select month_end_at, shares from youtube_creator_monthly;
+######select month_end_at, subscribers from youtube_creator_monthly;
+######select month_end_at, views from youtube_creator_monthly;
+######select month_end_at, minutes_watched from youtube_creator_monthly;
+######select month_end_at, likes from youtube_creator_monthly;
+######select month_end_at, comments from youtube_creator_monthly;
+######select month_end_at, posts from youtube_creator_monthly;
+######select month_end_at, shares from youtube_creator_monthly;
+
+####I can now begin building SQLAlchemy queries that take the two column's data points and convert them to two separate lists so that Python can route the data through a server.py file using Flask and SQLAlchemy to a HTML-based front-end that uses Charts.js. By substituting the lists instead of hard-coded numbers in the areas containing the data for the x and y coordinates the charts will update as new data is added in psql or later through an HTML input form that routes the data back to psql then re-renders it on refresh of the page.
+
+
+
+
+
+
 
 
 
