@@ -198,18 +198,18 @@ vagrant=# select month_end_at, shares from youtube_creator_monthly;
 (6 rows)
 ```
 
-#####Here's a summary of the select statements:
-######select month_end_at, number_subscribers from youtube_creator_monthly;
-######select month_end_at, shares from youtube_creator_monthly;
-######select month_end_at, subscribers from youtube_creator_monthly;
-######select month_end_at, views from youtube_creator_monthly;
-######select month_end_at, minutes_watched from youtube_creator_monthly;
-######select month_end_at, likes from youtube_creator_monthly;
-######select month_end_at, comments from youtube_creator_monthly;
-######select month_end_at, posts from youtube_creator_monthly;
-######select month_end_at, shares from youtube_creator_monthly;
+##### Here's a summary of the select statements:
+###### select month_end_at, number_subscribers from youtube_creator_monthly;
+###### select month_end_at, shares from youtube_creator_monthly;
+###### select month_end_at, subscribers from youtube_creator_monthly;
+###### select month_end_at, views from youtube_creator_monthly;
+###### select month_end_at, minutes_watched from youtube_creator_monthly;
+###### select month_end_at, likes from youtube_creator_monthly;
+###### select month_end_at, comments from youtube_creator_monthly;
+###### select month_end_at, posts from youtube_creator_monthly;
+###### select month_end_at, shares from youtube_creator_monthly;
 
-####I can now begin building SQLAlchemy queries that take the two column's data points and convert them to two separate lists so that Python can route the data through a server.py file using Flask and SQLAlchemy to a HTML-based front-end that uses Charts.js. By substituting the lists instead of hard-coded numbers in the areas containing the data for the x and y coordinates the charts will update as new data is added in psql or later through an HTML input form that routes the data back to psql then re-renders it on refresh of the page.
+#### I can now begin building SQLAlchemy queries that take the two column's data points and convert them to two separate lists so that Python can route the data through a server.py file using Flask and SQLAlchemy to a HTML-based front-end that uses Charts.js. By substituting the lists instead of hard-coded numbers in the areas containing the data for the x and y coordinates the charts will update as new data is added in psql or later through an HTML input form that routes the data back to psql then re-renders it on refresh of the page.
 
 
 
