@@ -316,3 +316,18 @@ if __name__ == '__main__':
 ````
 
 ##### The server.py file imports flask to provide server functionality, and connects model.py and the database.
+
+##### To check the model.py file exit psql using \q
+
+```sh
+# \q
+```
+
+##### pip install any required items noted in the from lines of the two files
+
+```sh
+pip install flask
+pip install flask_sqlalchemy
+python -i model.py
+```
+
