@@ -37,7 +37,7 @@ shares INT NOT NULL
 
 ##### CREATE TABLE YourTableNameHere (YourColumnNameHere YourColumnType(Length) Requirement, repeated and ended with ); Note that the last item is not followed by a comma.
 
-##### Note that SERIAL PRIMARY KEY is used to auto-increment the record Idaho each time a new record is added
+##### Note that SERIAL PRIMARY KEY is used to auto-increment the record id each time a new record is added
 
 ##### VARCHAR indicates a text field. It can be followed by empty parentheses or a number of digits to cap the entry at. I would strongly recommend capping if you know a value is not going to exceed a certain length as it saves on memory and also limits the number of entry-points for databases being manipulated or read through injection attacks.
 
