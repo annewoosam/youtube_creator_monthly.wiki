@@ -368,23 +368,23 @@ In [7] db.session.query(Creator.month_end_at,Creator.likes).all()
 ```
 ##### You should get:
 ```sh
-Out [(datetime.date(2019, 12, 31), 3)]
+Out [7] [(datetime.date(2019, 12, 31), 3)]
 ```
-##### I can now write all of the SQLAlchemy queries before translating them for the server.py file to be sent as a list to the HTML web page.I will re-seed the data soon after. I won't be reporting on channel name or e-mail date and I will be using month_end_date as the first axis across all the graphs.
+##### I can now write all of the SQLAlchemy queries before translating them for the server.py file to be sent as a list to the HTML web page.I will re-seed the data soon after. I won't be reporting on channel name or e-mail date and I will be using month_end_date as the first axis across all 8 graphs.
 
 ```sh
-db.session.query(Creator.month_end_at).all() 
+In [8] db.session.query(Creator.month_end_at).all() 
 ```
 
 ```sh
-db.session.query(Creator.number_subscribers).all()
-db.session.query(Creator.subscribers).all() 
-db.session.query(Creator.views).all() 
-db.session.query(Creator.minutes_watched).all() 
-db.session.query(Creator.likes).all() 
-db.session.query(Creator.comments).all()
-db.session.query(Creator.posts).all()
-db.session.query(Creator.shares).all()
+In [9] db.session.query(Creator.number_subscribers).all()
+In [10] db.session.query(Creator.subscribers).all() 
+In [11] db.session.query(Creator.views).all() 
+In [12] db.session.query(Creator.minutes_watched).all() 
+In [13] db.session.query(Creator.likes).all() 
+In [14] db.session.query(Creator.comments).all()
+In [15] db.session.query(Creator.posts).all()
+In [16] db.session.query(Creator.shares).all()
 ```
 
 
