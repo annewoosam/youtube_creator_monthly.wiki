@@ -8,7 +8,7 @@ Welcome to the youtube_creator_monthly wiki!
 
 ##### I am going to start with setting up the PostgreSQL database in a MacOS running High Sierra or above running Vagrant as the Virtual Machine, assuming that you already know how to launch Vagrant and have PostgreSQL installed.
 
-##### Keep in mind, that this is only one of a number of datasets that YouTube provides that might be used to improve a channel's understanding of its fan-base. Given the smaller amount of datapoints at a high-level it is easier to use for demonstration at the beginning.
+##### Keep in mind, that this is only one of a number of datasets that YouTube provides that might be used to improve a channel's understanding of its fan-base by identifying its needs better. Given the smaller amount of datapoints at a high-level it is easier to use for demonstration at the beginning.
 
 ##### First, from your Vagrant prompt (indicated by $ hereafter and (env) $for the virtual environment) type psql to launch PostgreSQL.
 
