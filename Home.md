@@ -4,7 +4,7 @@ Welcome to the youtube_creator_monthly wiki!
 
 ##### YouTube Creator Monthly offers insights into the channel's performance. Most serious channel creators who are focussed on creating publicly available content consistently over time want their channel to grow in numbers and the statistics in the e-mail help measure that performance. The email contains the total number of subscribers, and the net growth or decline in subscribers, views, minutes watched, likes, comments, posts and shares. Because the information comes out on a monthly basis (although the e-mail date is not consistent) it can help show how a channel is doing.
 
-##### One limitation is that the report is very large, and only reports on one month at a time. To start solving this problem, a PostgreSQL database paired later to a Python/Flask/SQLAlchemy/HTML/CSS/Charts.js interface can help visualize progress better so that goals can be set and trends evaluated to identify good or bad interactions that can be corrected.
+##### One limitation is that the report is very large, and only reports on one month at a time. To start solving this problem, a PostgreSQL database paired later with a Python/Flask/SQLAlchemy/HTML/CSS/Charts.js interface can help visualize progress better so that goals can be set and trends evaluated to identify good or bad interactions that can be corrected.
 
 ##### I am going to start with setting up the PostgreSQL database in a MacOS running High Sierra or above running Vagrant as the Virtual Machine, assuming that you already know how to launch Vagrant and have PostgreSQL installed.
 
