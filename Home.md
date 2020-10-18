@@ -247,7 +247,7 @@ class Creator(db.Model):
     shares = db.Column(db.Integer)
 
     def __repr__(self):
-        return f'<Creator creators_id={self.creator_id} channel_name={self.channel_name}>'
+        return f'<Creator creator_monthly_id={self.creator_monthly_id} channel_name={self.channel_name}>'
 
 def connect_to_db(flask_app, db_uri='postgresql:///youtube_creator_monthly', echo=True):
 
@@ -343,20 +343,21 @@ In [1]:db.create_all()
 ##### Create your test data by defining a class name and specifying the table to use and the attributes of each column similar to how you did in psql.
 
 ```sh
-test_month = Creator(channel_name='WinningCheckers', email_date='2020-01-31',number_subscribers = '1', month_end_at='2019-12-31', subscribers='0', views='1', minutes_watched='2', likes='3', comments='4', posts='5', shares='6')
+In [2] test_month = Creator(channel_name='WinningCheckers', email_date='2020-01-31',number_subscribers = '1', month_end_at='2019-12-31', subscribers='0', views='1', minutes_watched='2', likes='3', comments='4', posts='5', shares='6')
 ```
 ##### Add and commit the data
 ```sh
-db.session.add(test_user)
-db.session.commit()
+In [3] db.session.add(test_month)
+In [4] db.session.commit()
 ```
 ##### Test the data
 ```sh
-creator = Creator.query.first()
+In [5] creator = Creator.query.first()
 ```
 ```sh
-creator
+In [6] creator
 ```
-##### To regenerate database quit from ipython using quit() then dropdb, createdb and load ipython -i yourfilename/
+##### If, using the test case, you received <Creator creator_monthly_id=1 channel_name=WinningCheckers> the model should be good to go.
+##### Note: To regenerate the database quit from ipython using quit() then dropdb, createdb and load ipython -i yourfilename/
 then db.create_all()
 
