@@ -567,7 +567,7 @@ if __name__ == '__main__':
     connect_to_db(app)
 
 ```
-##### In server.py, flask is now asked to render_template so that the web-page will loaded and data sent from the database to the web-pages. SQLAlchemy enables python to query the database. Three lines import jinja to render the data dynamically from the database. Crud.py is imported to allow for the data to pass through (and later to send data back to the database through an input form on the web-page). An app route set at the index for now ('/')  and function list the data using variables and the SQLAlchemy queries to use to render the data. In render_template the html page to load and the data to pass to it are set. The encapsulation the queries with [q[0] for q in ] allows the data to be translated into a format that charts.js can understand by stripping the quotes around each piece of data.
+##### In server.py, flask is now asked to render_template so that the web-page will loaded and data sent from the database to the web-pages. SQLAlchemy enables python to query the database. Three lines import jinja to render the data dynamically from the database. Crud.py is imported to allow for the data to pass through (and later to send data back to the database through an input form on the web-page). An app route set at the index for now ('/')  and function list the data using variables and the SQLAlchemy queries to use to render the data. In render_template the html page to load and the data to pass to it are set. Encapsulating the queries with [q[0] for q in ] allows the data to be translated into a format that charts.js can understand by stripping the quotes around each piece of data.
 
 ##### server.py
 ```sh
