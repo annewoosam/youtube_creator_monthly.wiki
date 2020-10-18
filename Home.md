@@ -567,7 +567,7 @@ if __name__ == '__main__':
     connect_to_db(app)
 
 ```
-##### In server.py, flask is now asked to render_template so that the web-page will loaded and data sent from the database to the web-pages. SQLAlchemy enables python to query the database. Three lines import jinja to render the data dynamically from the database. Crud.py is imported to allow for the data to pass through (and later to send data back to the database through an input form on the web-page). An app route set at the index for now ('/')  and function list the data using variables and the SQLAlchemy queries to use to render the data. In render_template the html page to load and the data to pass to it are set. 
+##### In server.py, flask is now asked to render_template so that the web-page will loaded and data sent from the database to the web-pages. SQLAlchemy enables python to query the database. Three lines import jinja to render the data dynamically from the database. Crud.py is imported to allow for the data to pass through (and later to send data back to the database through an input form on the web-page). An app route set at the index for now ('/')  and function list the data using variables and the SQLAlchemy queries to use to render the data. In render_template the html page to load and the data to pass to it are set. The encapsulation the queries with [q[0] for q in ] allows the data to be translated into a format that charts.js can understand by stripping the quotes around each piece of data.
 
 ##### server.py
 ```sh
@@ -668,7 +668,7 @@ In [15] db.session.query(Creator.posts).all()
 In [16] db.session.query(Creator.shares).all()
 ```
 
-##### In the html page we render charts. The charts.js scripting library is imported using Cloudflare's content delivery network (cdn). The charts each have a canvas drawn to display the data and are divided in tables contains two charts each to prevent them from displaying in one long line beyond the screen size. Below them a script uses charts.js to draw the bar charts. Labels are hard coded at the moment but the data is passed using the variable name in curly braces such as {{ likes }} so that it renders dynamically. Each chart variable must be unique(barData versus barData2), as must the chart variable(likes versus comments based on the variable named in the tables drawing the canvases above). Start by defining the barChart variable, then getting the data then drawing the chart.
+##### In the html page we render charts. The html page is stored in a templates folder. The charts.js scripting library is imported using Cloudflare's content delivery network (cdn). The charts each have a canvas drawn to display the data and are divided in tables contains two charts each to prevent them from displaying in one long line beyond the screen size. Below them a script uses charts.js to draw the bar charts. Labels are hard coded at the moment but the data is passed using the variable name in curly braces such as {{ likes }} so that it renders dynamically. Each chart variable must be unique(barData versus barData2), as must the chart variable(likes versus comments based on the variable named in the tables drawing the canvases above). Start by defining the barChart variable, then getting the data then drawing the chart.
 
 ##### youtubecreatormonthlystats.html
 ```sh
@@ -961,7 +961,6 @@ In [16] db.session.query(Creator.shares).all()
 ##### To view the reporting, load your server (python3 server.py) then type 0.0.0.0:5000 into your browser.You can now see the data dynamically as graphs and update the json file then re-seed the database and reload the server and the web-page to see new data in your charts.
 
 ##### In the near future I will document the process of adding the ability to send data from the web-page to the database, a user log-in and deploying to the web.
-
 
 
 
