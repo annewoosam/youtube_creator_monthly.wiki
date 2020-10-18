@@ -357,12 +357,294 @@ In [5] creator = Creator.query.first()
 ```sh
 In [6] creator
 ```
-##### If, using the test case, you received Creator creator_monthly_id=1 channel_name=WinningCheckers as a response the model should be good to go onto writing and checking your SQLAlchemy queries.
+##### If, using the test case, you received Creator creator_monthly_id=1 channel_name=WinningCheckers as a response the model should be good to go onto writing files to load the data and then writing and checking your SQLAlchemy queries.
 
-##### Note: To regenerate the database quit from ipython using quit() then dropdb, createdb and load ipython -i yourfilename/
-then db.create_all()
+##### To seed the database with actual data to create the charts, I am now going to write a creator.json file containing the data, seed_database.py and crud.py files to leverage Python to send data from a JSON file containing the data to the PostgreSQl database so that it can be returned and sent through a revised server.py using Flask to a web-page I will call youtubecreatormonthlystats.html.
 
-##### Test the following:
+##### Let's start with the data which will be held in creator.json, covering all of the table elements, not just those we will leverage in the specific page.
+##### Start with [] to enclose the data sets, then place each data set in {} followed by a comma, until you reach the last set, which should not be followed by a comma. Each key-value pair is placed on a lone, separated by a comma, excepting the last pair. The keys are enclosed in double quotes and separated by a semi-colon from the value. Values are enclosed in double-quotes if text or dates, but not enclosed if numbers.
+
+#####creator.json
+```sh
+[
+	{
+		"channel_name":"WinningCheckers",
+		"email_date":"2020-05-09",
+		"creator_since":"2020-04-01",
+		"number_subscribers":11,
+		"month_end_at":"2020-04-30",
+		"subscribers":11,
+		"views":721,
+		"minutes_watched":1448,
+		"likes":19,
+		"comments":6,
+		"posts":6,
+		"shares":21
+	},
+		{
+		"channel_name":"WinningCheckers",
+		"email_date":"2020-06-16",
+		"creator_since":"2020-04-01",
+		"number_subscribers":23,
+		"month_end_at":"2020-05-31",
+		"subscribers":5,
+		"views":369,
+		"minutes_watched":997,
+		"likes":71,
+		"comments":10,
+		"posts":13,
+		"shares":8
+	},
+		{
+		"channel_name":"WinningCheckers",
+		"email_date":"2020-07-13",
+		"creator_since":"2020-04-01",
+		"number_subscribers":29,
+		"month_end_at":"2020-06-30",
+		"subscribers":7,
+		"views":459,
+		"minutes_watched":1185,
+		"likes":43,
+		"comments":2,
+		"posts":2,
+		"shares":15
+	},
+	{
+		"channel_name":"WinningCheckers",
+		"email_date":"2020-08-26",
+		"creator_since":"2020-04-01",
+		"number_subscribers":39,
+		"month_end_at":"2020-07-31",
+		"subscribers":8,
+		"views":537,
+		"minutes_watched":1846,
+		"likes":4,
+		"comments":1,
+		"posts":1,
+		"shares":3
+	},
+	  {
+		"channel_name":"WinningCheckers",
+		"email_date":"2020-09-16",
+		"creator_since":"2020-04-01",
+		"number_subscribers":52,
+		"month_end_at":"2020-08-31",
+		"subscribers":16,
+		"views":943,
+		"minutes_watched":3103,
+		"likes":20,
+		"comments":4,
+		"posts":5,
+		"shares":12
+	},
+	{
+		"channel_name":"WinningCheckers",
+		"email_date":"2020-10-08",
+		"creator_since":"2020-04-01",
+		"number_subscribers":85,
+		"month_end_at":"2020-09-30",
+		"subscribers":40,
+		"views":1234,
+		"minutes_watched":4250,
+		"likes":60,
+		"comments":23,
+		"posts":21,
+		"shares":21
+	}
+]
+
+```
+##### Next I create the a Python file to seed the data. The seed_database.py file specifies the environment, json, datetime libraries and imports the crud.py and model.py files to explain how the data works and what to do with it. When run, seed_database.py will drop the existing database and reload the data from the creator.json file, accessing the data there (opening and reading it) and formatting it according to the specification's in model.py then sending it to crud.py to send the data to the PostgreSQL database. Note that the creator.json file is stored in a data folder I created.
+
+##### seed_database.py
+
+```sh
+"""Script to seed database."""
+
+import os
+
+import json
+
+from datetime import datetime
+
+import crud
+
+import model
+
+import server
+
+
+os.system('dropdb youtube_creator_monthly')
+
+os.system('createdb youtube_creator_monthly')
+
+model.connect_to_db(server.app)
+
+model.db.create_all()
+
+
+# Create creator table's initial data.
+
+with open('data/creator.json') as f:
+
+    creator_data = json.loads(f.read())
+
+creator_in_db = []
+
+for creator in creator_data:
+    channel_name, email_date, creator_since, month_end_at, number_subscribers, subscribers, views, minutes_watched, likes, comments, posts, shares= (
+                                   creator['channel_name'],
+                                   creator['email_date'],
+                                   creator['creator_since'],
+                                   creator['month_end_at'],
+                                   creator['number_subscribers'],
+                                   creator['subscribers'],
+                                   creator['views'],
+                                   creator['minutes_watched'],
+                                   creator['likes'],
+                                   creator['comments'],
+                                   creator['posts'],
+                                   creator['shares'])
+
+    db_creator = crud.create_creator(
+                                 channel_name,
+                                 email_date,
+                                 creator_since,
+                                 month_end_at,
+                                 number_subscribers,
+                                 subscribers,
+                                 views,
+                                 minutes_watched,
+                                 likes,
+                                 comments,
+                                 posts,
+                                 shares)
+
+    creator_in_db.append(db_creator)
+```
+##### In crud.py, Python accesses the model and the database (as well as the date time library) and connects them through the function create_creator. creator (little c) is a variable that accesses the model's attributes. For each dataset in the json file a row is created through db.session.add(creator) in the database, then saved by db.session.commit(creator).
+
+##### The additional function get-creators in crud.py gathers all the data in the database so that it can be sent through server.py to the html page using jinja.
+
+##### crud.py
+```sh
+"""CRUD operations."""
+
+from model import db, Creator, connect_to_db
+
+import datetime
+
+
+def create_creator(channel_name, email_date, creator_since, month_end_at, number_subscribers, subscribers, views, minutes_watched, likes, comments, posts, shares):
+   
+
+    creator = Creator(channel_name=channel_name,
+                  email_date=email_date,
+                  creator_since=creator_since,    
+                  month_end_at=month_end_at,
+                  number_subscribers=number_subscribers,
+                  subscribers=subscribers,
+                  views=views,
+                  minutes_watched=minutes_watched,
+                  likes=likes,
+                  comments=comments,
+                  posts=posts,
+                  shares=shares)
+
+    db.session.add(creator)
+
+    db.session.commit()
+
+    return creator
+
+def get_creators():
+    """Return all rows of creator monthly data."""
+
+    return Creator.query.all()
+ 
+if __name__ == '__main__':
+    from server import app
+    connect_to_db(app)
+
+```
+##### In server.py, flask is now asked to render_template so that the web-page will loaded and data sent from the database to the web-pages. SQLAlchemy enables python to query the database. Three lines import jinja to render the data dynamically from the database. Crud.py is imported to allow for the data to pass through (and later to send data back to the database through an input form on the web-page). An app route set at the index for now ('/')  and function list the data using variables and the SQLAlchemy queries to use to render the data. In render_template the html page to load and the data to pass to it are set. 
+
+##### server.py
+```sh
+"""Server for youtube_monthly_creator app."""
+
+# increased flask
+
+from flask import Flask, render_template
+
+from flask_sqlalchemy import SQLAlchemy
+
+db = SQLAlchemy()
+
+# created import allowing connection to database
+
+from model import connect_to_db, Creator, db
+
+app = Flask(__name__)
+
+# imported Jinja secret key settings
+from jinja2 import StrictUndefined
+
+app.secret_key = "dev"
+
+app.jinja_env.undefined = StrictUndefined
+
+import crud
+
+@app.route('/')
+
+def all_youtubecreatormonthlystats():
+
+    stats=crud.get_creators()
+
+    # channel_name=Creator.query(Creator.channel_name).first()
+    
+    month_end_at=[q[0] for q in db.session.query(Creator.month_end_at).all()]
+    
+    number_subscribers=[q[0] for q in db.session.query(Creator.number_subscribers).all()]
+    
+    subscribers=[q[0] for q in db.session.query(Creator.subscribers).all()]
+    
+    views=[q[0] for q in db.session.query(Creator.views).all()]
+    
+    minutes_watched=[q[0] for q in db.session.query(Creator.minutes_watched).all()]
+    
+    likes=[q[0] for q in db.session.query(Creator.likes).all()]
+    
+    comments=[q[0] for q in db.session.query(Creator.comments).all()]
+    
+    posts=[q[0] for q in db.session.query(Creator.posts).all()]
+    
+    shares=[q[0] for q in db.session.query(Creator.shares).all()]
+
+    return render_template('youtubecreatormonthlystats.html', stats=stats, month_end_at=month_end_at, number_subscribers=number_subscribers, subscribers=subscribers, views=views, minutes_watched=minutes_watched, likes=likes, comments=comments, posts=posts, shares=shares)
+
+if __name__ == '__main__':
+
+# added connection to database
+
+    connect_to_db(app)
+
+# during development
+
+    app.run(host='0.0.0.0', debug=True)
+
+# in production
+
+    #app.run()
+```
+
+##### The SQLALchemy queries are checked against the database in the Terminal by loading model.py interactively and once working, the html page is readied.
+
+##### I can now write all of the SQLAlchemy queries before translating them for the server.py file to be sent as a list to the HTML web page. Note: I won't be reporting on channel name or e-mail date and I will be using month_end_date as the first axis across all 8 graphs.
+
+##### Test the following using ipython -i model.py:
+
 ```sh
 In [7] db.session.query(Creator.month_end_at,Creator.likes).all() 
 ```
@@ -370,7 +652,6 @@ In [7] db.session.query(Creator.month_end_at,Creator.likes).all()
 ```sh
 Out [7] [(datetime.date(2019, 12, 31), 3)]
 ```
-##### I can now write all of the SQLAlchemy queries before translating them for the server.py file to be sent as a list to the HTML web page.I will re-seed the data soon after. I won't be reporting on channel name or e-mail date and I will be using month_end_date as the first axis across all 8 graphs.
 
 ```sh
 In [8] db.session.query(Creator.month_end_at).all() 
@@ -387,6 +668,299 @@ In [15] db.session.query(Creator.posts).all()
 In [16] db.session.query(Creator.shares).all()
 ```
 
+##### In the html page we render charts. The charts.js scripting library is imported using Cloudflare's content delivery network (cdn). The charts each have a canvas drawn to display the data and are divided in tables contains two charts each to prevent them from displaying in one long line beyond the screen size. Below them a script uses charts.js to draw the bar charts. Labels are hard coded at the moment but the data is passed using the variable name in curly braces such as {{ likes }} so that it renders dynamically. Each chart variable must be unique(barData versus barData2), as must the chart variable(likes versus comments based on the variable named in the tables drawing the canvases above). Start by defining the barChart variable, then getting the data then drawing the chart.
+
+##### youtubecreatormonthlystats.html
+```sh
+<!DOCTYPE html>
+<html>
+<head>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Reporting Dashboard</title>
+
+  <!-- Load Bootstrap 4 -->
+  <!-- CSS only -->
+<link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" integrity="sha384-JcKb8q3iqJ61gNV9KGb8thSsNjpSL0n8PARn9HuZOnIxN0hoP+VmmDGMN5t9UJ0Z" crossorigin="anonymous">
+  <!-- Load Chart JS -->
+  <script src='https://cdnjs.cloudflare.com/ajax/libs/Chart.js/1.0.2/Chart.min.js'></script>
+  <!-- Load Font Awesome -->
+  <script src="https://use.fontawesome.com/releases/v5.14.0/js/all.js" data-auto-replace-svg></script>
+
+  <!-- Load our stylesheet -->
+
+  <style></style>
+
+  <!-- CSS only -->
+
+  <link rel="stylesheet" type="text/css" HREF="../css/styles.css">
+
+</head>
+
+<body>
+
+<!-- Code. -->
+
+
+  <div><h1>Let's Analyze!</h1></div>
+  
+  <table>
+
+    <thead>
+
+    <tr><b>
+
+      <th> </th>
+
+    </tr></b>
+
+    </thead>
+
+      <td>Total Subscribers</td><td><canvas id="inprogress" width="400" height="150"></canvas></td>
+
+      <td>Subscriber Growth</td><td><canvas id="returned" width="400" height="150"></canvas></td>
+
+     </td>
+
+
+  </table>
+
+  <table>
+
+    <thead>
+
+    <tr><b>
+
+      <th> </th>
+
+    </tr></b>
+
+    </thead>
+
+      <td>Views</td><td><canvas id="views" width="400" height="250"></canvas></td>
+
+      <td>Minutes Watched</td><td><canvas id="minuteswatched" width="400" height="150"></canvas>
+
+ </table>
+
+     </table>
+
+  <table>
+
+    <thead>
+
+    <tr><b>
+
+      <th> </th>
+
+    </tr></b>
+
+    </thead>
+
+      <td>Likes</td><td><canvas id="likes" width="400" height="150"></canvas></td>
+
+      <td>Comments</td><td><canvas id="comments" width="400" height="150"></canvas></td>
+
+ </table>
+
+ <table>
+
+    <thead>
+
+    <tr><b>
+
+      <th> </th>
+
+    </tr></b>
+
+    </thead>
+
+
+
+      <td>Posts</td><td><canvas id="posts" width="400" height="150"></canvas></td>
+
+      <td>Shares</td><td><canvas id="shares" width="400" height="150"></canvas></td>
+
+  </table>
+
+  <script>
+ 
+        // bar chart data
+
+            var barData = {
+                labels : [ "April","May","June","July","August","September" ],
+                datasets : [
+                    {
+                        fillColor : "#48A497",
+                        strokeColor : "#48A4D1",
+                        data : {{ number_subscribers }}
+                    }
+                ]
+            }
+
+            // get bar chart canvas
+
+            var inprogress = document.getElementById("inprogress").getContext("2d");
+
+            // draw bar chart
+
+            new Chart(inprogress).Bar(barData);
+
+            // bar chart data
+
+            var barData2 = {
+                labels : [ "April","May","June","July","August","September" ],
+                datasets : [
+                    {
+                        fillColor : "#48A497",
+                        strokeColor : "#48A4D1",
+                        data : {{ subscribers }}
+                    }
+                ]
+            }
+            // get bar chart canvas
+            
+            var returned = document.getElementById("returned").getContext("2d");
+            
+            // draw bar chart
+           
+            new Chart(returned).Bar(barData2);
+
+                        // bar chart data
+ 
+            var barData3 = {
+                labels : [ "April","May","June","July","August","September" ],
+                datasets : [
+                    {
+                        fillColor : "#48A497",
+                        strokeColor : "#48A4D1",
+                        data : {{ views }}
+                    }
+                ]
+            }
+            // get bar chart canvas
+            
+            var views = document.getElementById("views").getContext("2d");
+            
+            // draw bar chart
+           
+            new Chart(views).Bar(barData3);
+                        // bar chart data
+
+            var barData4 = {
+                labels : [ "April","May","June","July","August","September" ],
+                datasets : [
+                    {
+                        fillColor : "#48A497",
+                        strokeColor : "#48A4D1",
+                        data : {{ minutes_watched }}
+                    }
+                ]
+            }
+            // get bar chart canvas
+            
+            var minuteswatched = document.getElementById("minuteswatched").getContext("2d");
+            
+            // draw bar chart
+           
+            new Chart(minuteswatched).Bar(barData4);
+
+
+           
+            var barData5 = {
+                labels : [ "April","May","June","July","August","September" ],
+                datasets : [
+                    {
+                        fillColor : "#48A497",
+                        strokeColor : "#48A4D1",
+                        data : {{ likes }}
+                    }
+                ]
+            }
+            // get bar chart canvas
+            
+            var likes = document.getElementById("likes").getContext("2d");
+            
+            // draw bar chart
+           
+            new Chart(likes).Bar(barData5);
+
+
+            var barData6 = {
+                labels : [ "April","May","June","July","August","September"  ],
+                datasets : [
+                    {
+                        fillColor : "#48A497",
+                        strokeColor : "#48A4D1",
+                        data : {{ comments }}
+                    }
+                ]
+            }
+            // get bar chart canvas
+            
+            var comments = document.getElementById("comments").getContext("2d");
+            
+            // draw bar chart
+           
+            new Chart(comments).Bar(barData6);
+
+
+            var barData7 = {
+                labels : [ "April","May","June","July","August","September"  ],
+                datasets : [
+                    {
+                        fillColor : "#48A497",
+                        strokeColor : "#48A4D1",
+                        data : {{ posts }}
+                    }
+                ]
+            }
+            // get bar chart canvas
+            
+            var posts = document.getElementById("posts").getContext("2d");
+            
+            // draw bar chart
+           
+            new Chart(posts).Bar(barData7);
+
+
+            var barData8 = {
+                labels : [ "April","May","June","July","August","September"  ],
+                datasets : [
+                    {
+                        fillColor : "#48A497",
+                        strokeColor : "#48A4D1",
+                        data : {{ minutes_watched }}
+                    }
+                ]
+            }
+            // get bar chart canvas
+            
+            var shares = document.getElementById("shares").getContext("2d");
+            
+            // draw bar chart
+           
+            new Chart(shares).Bar(barData8);
+
+
+       </script>
+
+
+<!-- JS-based components. -->
+
+<script src="https://code.jquery.com/jquery-3.2.1.slim.min.js" integrity="sha384-KJ3o2DKtIkvYIK3UENzmM7KCkRr/rE9/Qpg6aAZGJwFDMVNA/GpGFF93hXpG5KkN" crossorigin="anonymous"></script>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.12.9/umd/popper.min.js" integrity="sha384-ApNbgh9B+Y1QKtv3Rn7W3mgPxhU9K/ScQsAP7hUibX39j7fakFPskvXusvfa0b4Q" crossorigin="anonymous"></script>
+
+<script src="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0/js/bootstrap.min.js" integrity="sha384-JZR6Spejh4U02d8jOt6vLEHfe/JQGiRRSQQxSfFWpi1MquVdAyjUar5+76PVCmYl" crossorigin="anonymous"></script>
+
+</body>
+
+</html>
+```
+
+##### To view the reporting, load your server (python3 server.py) then type 0.0.0.0:5000 into your browser.You can now see the data dynamically as graphs and update the json file then re-seed the database and reload the server and the web-page to see new data in your charts.
+
+##### In the near future I will document the process of adding the ability to send data from the web-page to the database, a user log-in and deploying to the web.
 
 
 
