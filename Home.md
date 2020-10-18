@@ -357,7 +357,8 @@ In [5] creator = Creator.query.first()
 ```sh
 In [6] creator
 ```
-##### If, using the test case, you received <Creator creator_monthly_id=1 channel_name=WinningCheckers> the model should be good to go.
+##### If, using the test case, you received Creator creator_monthly_id=1 channel_name=WinningCheckers as a response the model should be good to go onto writing and checking your SQLAlchemy queries.
+
 ##### Note: To regenerate the database quit from ipython using quit() then dropdb, createdb and load ipython -i yourfilename/
 then db.create_all()
 
