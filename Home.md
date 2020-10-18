@@ -340,10 +340,10 @@ $ source env/bin/activate
 (env) $ ipython -i model.py
 In [1]:db.create_all()   
 ```
-##### Create your test data by defining a class name and specifying the table to use and the attributes of each column similar to how you did in psql.
+##### Create your test data by defining a class name and specifying the table to use and the attributes of each column similar to how you did in psql. Note that, unlike psql, the numbers or integers must not be enclosed in single quotes.
 
 ```sh
-In [2] test_month = Creator(channel_name='WinningCheckers', email_date='2020-01-31',number_subscribers = '1', month_end_at='2019-12-31', subscribers='0', views='1', minutes_watched='2', likes='3', comments='4', posts='5', shares='6')
+In [2] test_month = Creator(channel_name='WinningCheckers', email_date='2020-01-31',number_subscribers = 1, month_end_at='2019-12-31', subscribers=0, views=1, minutes_watched=2, likes=3, comments=4, posts=5, shares=6)
 ```
 ##### Add and commit the data
 ```sh
@@ -361,4 +361,34 @@ In [6] creator
 
 ##### Note: To regenerate the database quit from ipython using quit() then dropdb, createdb and load ipython -i yourfilename/
 then db.create_all()
+
+##### Test the following:
+```sh
+In [7] db.session.query(Creator.month_end_at,Creator.likes).all() 
+```
+##### You should get:
+```sh
+Out [(datetime.date(2019, 12, 31), 3)]
+```
+##### I can now write all of the SQLAlchemy queries before translating them for the server.py file to be sent as a list to the HTML web page.I will re-seed the data soon after. I won't be reporting on channel name or e-mail date and I will be using month_end_date as the first axis across all the graphs.
+
+```sh
+db.session.query(Creator.month_end_at).all() 
+```
+
+```sh
+db.session.query(Creator.number_subscribers).all()
+db.session.query(Creator.subscribers).all() 
+db.session.query(Creator.views).all() 
+db.session.query(Creator.minutes_watched).all() 
+db.session.query(Creator.likes).all() 
+db.session.query(Creator.comments).all()
+db.session.query(Creator.posts).all()
+db.session.query(Creator.shares).all()
+```
+
+
+
+
+
 
