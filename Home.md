@@ -200,10 +200,10 @@ vagrant=# select month_end_at, shares from youtube_creator_monthly;
 ###### select month_end_at, posts from youtube_creator_monthly;
 ###### select month_end_at, shares from youtube_creator_monthly;
 
-#### I can now begin building SQLAlchemy queries that take the two column's data points and convert them to two separate lists so that Python can route the data through a server.py file using Flask and SQLAlchemy to a HTML-based front-end that uses Charts.js. By substituting the lists instead of hard-coded numbers in the areas containing the data for the x and y coordinates the charts will update as new data is added in psql or later through an HTML input form that routes the data back to psql then re-renders it on refresh of the page. At a later date, I might set-up a service on the email account such as CloudIQ to extract the email data relatively automatically so that data entry is even easier, as well as a macro to write the SQL INSERT statement. Alternately, once happy with my prototype, I might check whether YouTube has an API that can retrieve this data automatically.
+##### I can now begin building SQLAlchemy queries that take the two column's data points and convert them to two separate lists so that Python can route the data through a server.py file using Flask and SQLAlchemy to a HTML-based front-end that uses Charts.js. By substituting the lists instead of hard-coded numbers in the areas containing the data for the x and y coordinates the charts will update as new data is added in psql or later through an HTML input form that routes the data back to psql then re-renders it on refresh of the page. At a later date, I might set-up a service on the email account such as CloudIQ to extract the email data relatively automatically so that data entry is even easier, as well as a macro to write the SQL INSERT statement. Alternately, once happy with my prototype, I might check whether YouTube has an API that can retrieve this data automatically.
 
 
-#### To prepare for using SQLAlchemy queries I am going to create a model.py file. This Python file will create an object connected to the PostegreSQL database that can have the attributes we defined above: 
+##### To prepare for using SQLAlchemy queries I am going to create a model.py file. This Python file will create an object connected to the PostegreSQL database that can have the attributes we defined above: 
 a creator_monthly_id as the primary id which auto increments, a channel name, e-mail date, number of subscribers, a month end, and growth or loss numbers for subscribers, views, minutes watched, likes, comments, posts and shares.
 
 To create the file open a text-editor or Visual Studio Code with extensions such as a linter to catch errors
@@ -960,8 +960,15 @@ In [16] db.session.query(Creator.shares).all()
 
 ##### To view the reporting, load your server (python3 server.py) then type 0.0.0.0:5000 into your browser.You can now see the data dynamically as graphs and update the json file then re-seed the database and reload the server and the web-page to see new data in your charts.
 
-##### In the near future I will document the process of adding the ability to send data from the web-page to the database, a user log-in and deploying to the web.
+##### In the near future I will document the process of returning totals and max values as shown below as well as converting the minutes watched to hours, adding the ability to send data from the web-page to the database, as well as a user log-in and deploying to the web.
 
+```sh
+ select max(number_subscribers) as Total_Subscribers, sum(subscribers) as Subscriber_Growth, sum(views) as Views, sum(minutes_watched) as Minutes_Watched, sum(minutes_watched/60) as Hours_Watched, sum(likes) as Likes, sum(comments) as Comments, sum(shares) as Shares, sum(posts) as Posts from youtube_creator_monthly;
+ total_subscribers | subscriber_growth | views | minutes_watched | hours_watched | likes | comments | shares | posts 
+-------------------+-------------------+-------+-----------------+---------------+-------+----------+--------+-------
+                85 |                87 |  4263 |           12829 |           210 |   217 |       46 |     80 |    48
+(1 row)
 
+```
 
 
